@@ -1,0 +1,77 @@
+<svg width="1600" height="1200" viewBox="0 0 1600 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="186" y1="72" x2="1416" y2="1118" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#040404"/>
+      <stop offset="0.48" stop-color="#090909"/>
+      <stop offset="1" stop-color="#000000"/>
+    </linearGradient>
+    <radialGradient id="amberGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1230 298) rotate(114.113) scale(569.275 551.004)">
+      <stop stop-color="#D08819" stop-opacity="0.92"/>
+      <stop offset="0.42" stop-color="#D08819" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#D08819" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="1068" y1="68" x2="1504" y2="846" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F0A42A" stop-opacity="0.68"/>
+      <stop offset="1" stop-color="#6E4300" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="996" y1="170" x2="1488" y2="940" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111111" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#020202" stop-opacity="0.16"/>
+    </linearGradient>
+    <pattern id="grid" width="84" height="84" patternUnits="userSpaceOnUse">
+      <path d="M84 0H0V84" stroke="white" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+    <filter id="blur" x="694.655" y="-219.345" width="1070.69" height="1070.69" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+      <feGaussianBlur stdDeviation="90" result="effect1_foregroundBlur_1_2"/>
+    </filter>
+    <filter id="soft" x="615" y="210" width="606" height="766" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+      <feGaussianBlur stdDeviation="24" result="effect1_foregroundBlur_1_2"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1200" fill="url(#bg)"/>
+  <rect width="1600" height="1200" fill="url(#grid)" opacity="0.7"/>
+
+  <g filter="url(#blur)">
+    <circle cx="1230" cy="316" r="355" fill="url(#amberGlow)"/>
+  </g>
+
+  <path d="M956 0H1600V1200H784C826 1035 911 901 1000 782C1095 654 1217 570 1284 444C1369 285 1360 115 1298 0H956Z" fill="url(#panel)"/>
+  <path d="M1078 72C1154 190 1182 330 1164 492C1143 672 1068 842 944 1020" stroke="url(#accent)" stroke-width="2" stroke-linecap="round" stroke-dasharray="10 16" opacity="0.76"/>
+  <path d="M1206 126L1508 856" stroke="url(#accent)" stroke-width="1.5" stroke-linecap="round" opacity="0.42"/>
+  <path d="M1112 76L1500 728" stroke="white" stroke-opacity="0.12" stroke-width="1.2" stroke-linecap="round"/>
+
+  <path d="M0 1090C248 1004 431 942 611 788C746 672 825 533 898 384C947 284 998 134 1038 0H0V1090Z" fill="url(#bg)" opacity="0.78"/>
+  <path d="M0 997C228 906 381 860 546 718C674 608 771 468 841 300" stroke="white" stroke-opacity="0.08" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="8 18"/>
+
+  <g filter="url(#soft)" opacity="0.92">
+    <path d="M869 282C859 369 844 433 819 492C792 556 753 619 698 686" stroke="#1F1F1F" stroke-width="48" stroke-linecap="round"/>
+    <path d="M759 714C820 693 863 696 904 728C947 761 973 813 978 882" stroke="#1A1A1A" stroke-width="44" stroke-linecap="round"/>
+    <path d="M822 535C875 536 920 558 955 602" stroke="#242424" stroke-width="32" stroke-linecap="round"/>
+  </g>
+
+  <rect x="1018" y="152" width="410" height="868" rx="36" stroke="white" stroke-opacity="0.08" stroke-width="1.5"/>
+  <rect x="1061" y="190" width="324" height="792" rx="28" fill="white" fill-opacity="0.02"/>
+
+  <circle cx="1138" cy="296" r="88" stroke="#D08819" stroke-opacity="0.22" stroke-width="1.5"/>
+  <circle cx="1138" cy="296" r="128" stroke="white" stroke-opacity="0.06" stroke-width="1"/>
+  <circle cx="1138" cy="296" r="166" stroke="white" stroke-opacity="0.04" stroke-width="1"/>
+
+  <path d="M1096 618H1338" stroke="#D08819" stroke-opacity="0.45" stroke-width="1.5"/>
+  <path d="M1096 664H1338" stroke="white" stroke-opacity="0.08" stroke-width="1.2"/>
+  <path d="M1096 710H1268" stroke="white" stroke-opacity="0.08" stroke-width="1.2"/>
+  <path d="M1096 792H1338" stroke="white" stroke-opacity="0.08" stroke-width="1.2"/>
+  <path d="M1096 838H1288" stroke="#D08819" stroke-opacity="0.32" stroke-width="1.2"/>
+
+  <path d="M1223 241V356" stroke="#D08819" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round"/>
+  <path d="M1166 298H1280" stroke="#D08819" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round"/>
+
+  <path d="M1288 252C1313 275 1326 308 1326 350C1326 390 1314 421 1288 446" stroke="#F0A42A" stroke-opacity="0.35" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M1340 232C1374 265 1390 307 1390 358C1390 412 1373 454 1338 486" stroke="white" stroke-opacity="0.12" stroke-width="1.8" stroke-linecap="round"/>
+
+  <rect x="0" y="0" width="1600" height="1200" fill="url(#bg)" fill-opacity="0.22"/>
+</svg>
