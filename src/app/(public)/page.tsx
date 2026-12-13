@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
+import { siteOrigin } from "@/lib/site-origin";
 import {
   AboutSection,
   CTASection,
@@ -10,26 +11,24 @@ import {
   SupplySection,
 } from "@/components/home";
 
-export const metadata: Metadata = {
-  description: siteConfig.seo.defaultDescription,
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    title: siteConfig.name,
-    description: siteConfig.seo.defaultDescription,
-    url: siteConfig.url,
-    images: [{ url: siteConfig.seo.ogImage }],
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  if (!await siteOrigin()) return {};
+  return {
+    alternates: { canonical: "/" },
+    openGraph: {
+      title: siteConfig.name,
+      description: siteConfig.seo.defaultDescription,
+      url: "/",
+      images: [{ url: siteConfig.seo.ogImage }],
+    },
+  };
+}
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "HairSalon",
   name: siteConfig.name,
   description: siteConfig.description,
-  url: siteConfig.url,
-  image: new URL(siteConfig.seo.ogImage, siteConfig.url).toString(),
   telephone: siteConfig.contact.phone,
   address: {
     "@type": "PostalAddress",
@@ -56,12 +55,14 @@ const jsonLd = {
   ],
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const origin = await siteOrigin();
+  const urls = origin ? { url: origin, image: new URL(siteConfig.seo.ogImage, origin).href } : {};
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...jsonLd, ...urls }).replace(/</g, "\\u003c") }}
       />
       <HeroSection />
       <ServicesSection />

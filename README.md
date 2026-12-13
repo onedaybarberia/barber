@@ -5,7 +5,7 @@ Agenda de citas de una hora para una barbería en `America/Monterrey`. Los clien
 ## Arranque local
 
 1. Instala Node.js 22 o posterior y ejecuta `npm ci`.
-2. Crea una base de PostgreSQL vacía en Neon o una rama de desarrollo. Copia `.env.example` a `.env.local` y configura las variables.
+2. Crea una base de PostgreSQL vacía en Neon o una rama de desarrollo. Copia `.env.example` a `.env` y configura las variables.
 3. Ejecuta `npm run db:migrate` con la conexión de esa base.
 4. Ejecuta `npm run db:init` para crear el administrador y la agenda inicial. El script usa bcrypt y conserva la contraseña si el administrador ya existe.
 5. Ejecuta `npm run dev` y entra a `http://localhost:3000/auth/iniciar-sesion`.
@@ -17,9 +17,8 @@ Agenda de citas de una hora para una barbería en `America/Monterrey`. Los clien
 | `AUTH_SECRET` | Servidor. Al menos 32 caracteres aleatorios. Firma sesiones, enlaces privados y claves del límite de solicitudes. Usa un valor diferente por entorno. |
 | `ADMIN_EMAIL` | Solo `db:init`. Correo para el administrador inicial. |
 | `ADMIN_PASSWORD` | Solo `db:init` para un administrador nuevo. Mínimo de 12 caracteres y máximo de 72 bytes. |
-| `NEXT_PUBLIC_APP_URL` | Origen público sin rutas, por ejemplo `http://localhost:3000` en desarrollo. Usa HTTPS y el dominio canónico en producción. |
 
-Para generar `AUTH_SECRET`, ejecuta `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"`. Guarda el resultado en el gestor de secretos del entorno. Rotarlo invalida las sesiones y los enlaces privados existentes. `.env.local` y `.env` están en `.gitignore`.
+Para generar `AUTH_SECRET`, ejecuta `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"`. Guarda el resultado en el gestor de secretos del entorno. Rotarlo invalida las sesiones y los enlaces privados existentes. `.env` está en `.gitignore`.
 
 ## Operación del panel
 
@@ -61,9 +60,11 @@ npm run build
 
 ## Preparación de producción en Vercel
 
-1. Configura en Vercel Node.js 22, `DATABASE_URL`, `AUTH_SECRET` y `NEXT_PUBLIC_APP_URL`. Usa una rama Neon separada y un origen HTTPS propio para Preview. Configura el dominio canónico HTTPS en Production.
+1. Configura Node.js 22, `DATABASE_URL` y `AUTH_SECRET` en Vercel. Usa una rama Neon separada para Preview. La app usa los dominios del proyecto y de la solicitud para resolver las URL HTTPS.
 2. Ejecuta `npm run db:migrate` con la misma `DATABASE_URL` antes de desplegar. El build solo compila. Si Neon contiene un esquema antiguo creado con `db:push` y carece del historial, clona la rama y compara el esquema con `0000_baseline.sql` antes de adoptar esa línea base. La migración se detiene si detecta citas activas superpuestas o un historial que difiere del repositorio.
 3. Ejecuta `npm run db:init` una vez con los datos del administrador. Crea los servicios y revisa los horarios y datos del negocio.
 4. Valida el dominio, la sesión, los horarios y la confirmación desde un Preview con su base. Despliega la versión aprobada y confirma que `/robots.txt` y `/sitemap.xml` usan el dominio canónico.
 
 Vercel proporciona la dirección de cliente para el límite por IP. Si se aloja fuera de Vercel, usa un proxy confiable que sobrescriba los encabezados de IP antes de reenviar solicitudes. La agenda usa la zona de negocio fija `America/Monterrey`. Confirma que el equipo comunica esa zona porque la página pública identifica la barbería como ubicada en Chihuahua.
+
+El dominio de producción que informa Vercel se usa para las URL canónicas y el mapa del sitio. Las vistas previas se excluyen de la indexación y el inicio de sesión conserva el dominio desde el que se abrió. El build funciona sin datos de un despliegue. [Variables del sistema de Vercel](https://vercel.com/docs/environment-variables/system-environment-variables)

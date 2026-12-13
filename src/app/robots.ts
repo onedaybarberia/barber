@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/config/site";
+import { siteOrigin } from "@/lib/site-origin";
 
-export default function robots(): MetadataRoute.Robots {
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  if (process.env.VERCEL_ENV === "preview") return { rules: { userAgent: "*", disallow: "/" } };
+  const origin = await siteOrigin();
   return {
     rules: [
       {
@@ -10,6 +12,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin", "/cuenta", "/auth", "/api/", "/reservar/cita/"],
       },
     ],
-    sitemap: `${siteConfig.url}/sitemap.xml`,
+    ...(origin ? { sitemap: new URL("/sitemap.xml", origin).href } : {}),
   };
 }

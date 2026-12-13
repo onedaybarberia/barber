@@ -1,18 +1,14 @@
 import { createHmac } from "node:crypto";
 import { lt, sql } from "drizzle-orm";
 import { db, rateLimits } from "@/lib/db";
-import { authSecret, publicOrigin } from "@/lib/server-env";
+import { authSecret } from "@/lib/server-env";
+import { requestOrigin } from "@/lib/origin";
 
 export function sameOrigin(request: Request) {
   const origin = request.headers.get("origin");
   if (request.headers.get("sec-fetch-site") === "cross-site") return false;
   if (!origin) return true;
-  const destination = new URL(request.url);
-  // Next can reconstruct request.url with a different host than the incoming request.
-  const incomingHost = request.headers.get("host");
-  const protocol = process.env.VERCEL ? "https:" : destination.protocol;
-  if (origin === destination.origin || origin === publicOrigin()) return true;
-  return Boolean(incomingHost && origin === `${protocol}//${incomingHost}`);
+  return origin === requestOrigin(request);
 }
 
 export function requestAddress(headers: Headers) {

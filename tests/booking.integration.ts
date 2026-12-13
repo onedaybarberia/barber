@@ -20,9 +20,8 @@ function databaseIdentity(connection: string) {
 test("Reservas y agenda contra un PostgreSQL aislado", async (t) => {
   const testUrl = process.env.TEST_DATABASE_URL;
   assert.ok(testUrl, "Configura TEST_DATABASE_URL con una base de prueba migrada y vacía.");
-  const configured = [process.env.DATABASE_URL, ...[".env", ".env.local"]
-    .filter((file) => existsSync(file))
-    .map((file) => parseEnv(readFileSync(file, "utf8")).DATABASE_URL)];
+  const localUrl = existsSync(".env") ? parseEnv(readFileSync(".env", "utf8")).DATABASE_URL : undefined;
+  const configured = [process.env.DATABASE_URL, localUrl];
   const target = databaseIdentity(testUrl);
   assert.ok(!configured.some((url) => url && databaseIdentity(url) === target),
     "Usa una base de pruebas distinta de DATABASE_URL, incluso si cambia la cadena de conexión.");

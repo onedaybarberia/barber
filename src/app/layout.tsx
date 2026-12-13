@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import { AppProviders } from "@/providers";
+import { siteOrigin } from "@/lib/site-origin";
 import "./globals.css";
 
 const bodyFont = Manrope({
@@ -17,27 +18,27 @@ const displayFont = Cormorant_Garamond({
   weight: ["500", "600", "700"],
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
-  title: {
-    default: siteConfig.name,
-    template: `%s | ${siteConfig.name}`,
-  },
-  description: siteConfig.seo.defaultDescription,
-  openGraph: {
-    type: "website",
-    locale: siteConfig.locale,
-    url: siteConfig.url,
-    title: siteConfig.name,
+export async function generateMetadata(): Promise<Metadata> {
+  const origin = await siteOrigin();
+  const index = process.env.VERCEL_ENV !== "preview";
+  return {
+    ...(origin ? { metadataBase: new URL(origin) } : {}),
+    title: {
+      default: siteConfig.name,
+      template: `%s | ${siteConfig.name}`,
+    },
     description: siteConfig.seo.defaultDescription,
-    siteName: siteConfig.name,
-    images: [{ url: siteConfig.seo.ogImage }],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+    openGraph: {
+      type: "website",
+      locale: siteConfig.locale,
+      title: siteConfig.name,
+      description: siteConfig.seo.defaultDescription,
+      siteName: siteConfig.name,
+      ...(origin ? { url: "/", images: [{ url: siteConfig.seo.ogImage }] } : {}),
+    },
+    robots: { index, follow: index },
+  };
+}
 
 export default function RootLayout({
   children,

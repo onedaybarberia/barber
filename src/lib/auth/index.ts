@@ -7,8 +7,9 @@ import { LoginSchema } from "@/lib/validations/user";
 import type { UserRole, UserStatus } from "@/constants/business";
 import { requestAddress, takeRateLimit } from "@/lib/request-security";
 import { authSecret } from "@/lib/server-env";
+import { authRedirect } from "@/lib/origin";
 
-export const { handlers, auth, signIn, signOut } = NextAuth({
+export const { handlers, auth, signIn, signOut } = NextAuth(() => ({
   trustHost: true,
   ...(process.env.AUTH_SECRET ? { secret: authSecret() } : {}),
   logger: {
@@ -55,6 +56,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   ],
 
   callbacks: {
+    redirect: ({ url, baseUrl }) => authRedirect(url, baseUrl),
     async jwt({ token, user }) {
       if (user) {
         token.role   = (user as { role: UserRole }).role;
@@ -88,4 +90,4 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     strategy: "jwt",
     maxAge: 8 * 60 * 60,
   },
-});
+}));

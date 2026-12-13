@@ -3,7 +3,6 @@ export const siteConfig = {
   tagline: "Precisión que se nota. Presencia que permanece.",
   description:
     "Barbería premium en Chihuahua para hombres que entienden que el estilo también habla por ellos.",
-  url: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
   locale: "es_MX",
   timezone: "America/Monterrey",
   currency: "MXN",
